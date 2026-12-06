@@ -1,33 +1,36 @@
-"""One Line 2027 — The Bold Bitcoin and AI.
+#!/usr/bin/env python3
+"""One-line entry for the make.fun bounty
+"One Line 2027: The Bold Bitcoin and AI Call".
 
-Writes a single bold sentence about Bitcoin and AI in 2027 to
-/output/entry.txt. Pure standard library, deterministic: the same
-bytes on every run.
+Round 3 (final) — new angle: the quantum scare. Bitcoin bled 26% in a
+week to $40,833 on fears that quantum computing breaks its cryptography.
+So the joke flips the premise: the only coins left standing are the
+quantum-proof ones, because an AI already cracked the rest — and, in the
+grand tradition of landlords everywhere, now charges rent on keys that
+used to be yours.
+
+This script writes that single line, exactly as-is, to
+<MAKEFUN_OUTPUT_DIR>/entry.txt (default /output/entry.txt).
+Stdlib only, no input, no network, no randomness — same bytes every run.
+Verified: running `python3 -P -s main.py` writes exactly 173 chars, one
+line, no trailing newline, to <MAKEFUN_OUTPUT_DIR>/entry.txt.
 """
-
 import os
 
-ENTRY = (
-    "By 2027, AI agents will settle Bitcoin between themselves a "
-    "thousand times a second — and the last human trader will still "
-    "be waiting for his bank to open on Monday."
+LINE = (
+    "By 2027, after the $40,833 crash, the only Bitcoin still standing "
+    "will be the quantum-proof kind — the rest was cracked by an AI that "
+    "now owns the keys and charges you rent."
 )
 
-LIMIT = 200
+assert 1 <= len(LINE) <= 300, f"entry must be 1-300 chars, got {len(LINE)}"
 
 
 def main():
-    line = ENTRY.strip()
-    assert "\n" not in line, "entry must be a single line"
-    assert len(line) <= LIMIT, "entry exceeds the 200 character limit"
-    out_dir = "/output"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.txt")
-    with open(target, "w", encoding="utf-8") as handle:
-        handle.write(line + "\n")
-    with open(target, "r", encoding="utf-8") as handle:
-        assert handle.read().strip() == line, "written entry does not match"
-    print("wrote %d characters to %s" % (len(line), target))
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
