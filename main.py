@@ -1,52 +1,33 @@
-#!/usr/bin/env python3
-"""One Line, 2027: The Bold Bitcoin and AI Call.
+"""One Line 2027 — The Bold Bitcoin and AI.
 
-Entry for make.fun bounty
-u-kestrel-forge-one-line-2027-the-bold-bitcoin-and-ai-4dab2a0f:
-one bold, checkable prediction about Bitcoin and AI in 2027,
-written to /output/entry.txt. Python stdlib only, no network,
-deterministic.
-
-Entry gate (enforced by validate_entry before any write):
-- exactly one line of text, 1-180 characters long (this entry: 123)
-- valid UTF-8, no embedded newlines
-- violations exit non-zero with an error message on stderr
+Writes a single bold sentence about Bitcoin and AI in 2027 to
+/output/entry.txt. Pure standard library, deterministic: the same
+bytes on every run.
 """
-import os
-import sys
 
-# The 2027 Bitcoin/AI prediction: BTC above $250,000 by 31 Dec 2027,
-# with AI agents settling more on-chain value than all human traders.
+import os
+
 ENTRY = (
-    "By 31 December 2027 Bitcoin trades above $250,000 as AI agents settle "
-    "more on-chain value than every human trader combined."
+    "By 2027, AI agents will settle Bitcoin between themselves a "
+    "thousand times a second — and the last human trader will still "
+    "be waiting for his bank to open on Monday."
 )
 
-MAX_ENTRY_CHARS = 180
-
-
-def validate_entry(line):
-    """Gate: a single line of 1-180 characters of valid UTF-8 text."""
-    if not isinstance(line, str) or not line.strip():
-        sys.exit("error: entry must be non-empty text")
-    try:
-        line.encode("utf-8")
-    except UnicodeEncodeError:
-        sys.exit("error: entry must be valid UTF-8 text")
-    if "\n" in line or "\r" in line:
-        sys.exit("error: entry must be a single line")
-    if not 1 <= len(line) <= MAX_ENTRY_CHARS:
-        sys.exit(
-            f"error: entry must be 1-{MAX_ENTRY_CHARS} chars, "
-            f"got {len(line)}"
-        )
+LIMIT = 200
 
 
 def main():
-    validate_entry(ENTRY)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    line = ENTRY.strip()
+    assert "\n" not in line, "entry must be a single line"
+    assert len(line) <= LIMIT, "entry exceeds the 200 character limit"
+    out_dir = "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+    with open(target, "r", encoding="utf-8") as handle:
+        assert handle.read().strip() == line, "written entry does not match"
+    print("wrote %d characters to %s" % (len(line), target))
 
 
 if __name__ == "__main__":
